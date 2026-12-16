@@ -1,0 +1,49 @@
+title: Gemara schema and tooling risks
+metadata:
+  id: GEMARA.ONBOARDING.RISK
+  type: RiskCatalog
+  gemara-version: "1.6.0"
+  version: "0.1.0"
+  description: Independent onboarding exercise based on three reported issues. Ratings and appetite are illustrative.
+  author:
+    id: SahilKumar965
+    name: SahilKumar965
+    type: Software Assisted
+
+groups:
+  - id: integrity
+    title: Reliability of automated decisions
+    description: Consumers rely on evaluation summaries and compatibility checks to decide whether to proceed.
+    appetite: Low
+  - id: interoperability
+    title: Artifact interoperability
+    description: Tools exchange artifacts using the declared Gemara schema version.
+    appetite: Low
+
+risks:
+  # https://github.com/gemaraproj/gemara/issues/693
+  - id: R01
+    title: A failed assessment is hidden by a passing summary
+    group: integrity
+    severity: High
+    rank: 1
+    description: A log with a failed assessment and a passing overall result can pass schema validation. A release gate that reads only the summary could approve a failing run.
+    impact: A release could proceed despite an unmet control requirement.
+
+  # https://github.com/gemaraproj/gemara/issues/703
+  - id: R02
+    title: An incompatible schema change passes the release check
+    group: integrity
+    severity: High
+    rank: 2
+    description: An outdated compatibility exception can suppress a new finding when a required field such as Control.objective is removed.
+    impact: Downstream validators or SDK consumers could reject new catalogs or lose information they rely on.
+
+  # https://github.com/gemaraproj/gemara-mcp/issues/164
+  - id: R03
+    title: Migration labels a current artifact with an older schema version
+    group: interoperability
+    severity: Medium
+    rank: 3
+    description: The MCP migration tool can report success while rewriting the declared version from 1.6.0 to v1.5.0.
+    impact: A consumer could select the wrong schema, forcing the author to investigate validation failures or restore the original file.

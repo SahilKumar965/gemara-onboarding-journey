@@ -128,12 +128,13 @@ The introduction builds on the Threat Assessment Guide, “Optional Workflow” 
 
 These investigations are separate from the seven walkthrough findings. In particular, the merged duplicate-ID fix addresses a different error from the group typo in F02.
 
-| Investigation | Follow-up as of December 12, 2026 |
+| Investigation | Follow-up as of December 16, 2026 |
 | --- | --- |
 | [#678 · Duplicate-ID errors were hard to interpret](https://github.com/gemaraproj/gemara/issues/678) | [PR #700](https://github.com/gemaraproj/gemara/pull/700) merged. The error now names list positions. |
-| [#693 · An evaluation could pass with a failed assessment](https://github.com/gemaraproj/gemara/issues/693) | Issue open |
-| [#703 · Stale exceptions hid a breaking schema change](https://github.com/gemaraproj/gemara/issues/703) | [PR #731](https://github.com/gemaraproj/gemara/pull/731) awaiting review |
-| [gemara-mcp #164 · Migration downgraded the declared schema version](https://github.com/gemaraproj/gemara-mcp/issues/164) | Issue open |
+| [#693 · An evaluation log could report Passed despite a failed assessment](https://github.com/gemaraproj/gemara/issues/693) | Following Jenn’s feedback, I [updated the documentation on my branch](https://github.com/SahilKumar965/gemara/commit/de82671c3863593b60fee1ae353d8c6160f02161) to explain why readers should check individual results. |
+| [#703 · Stale exceptions hid a breaking schema change](https://github.com/gemaraproj/gemara/issues/703) | [PR #731](https://github.com/gemaraproj/gemara/pull/731) merged and removed 70 stale exceptions. My follow-up [PR #743](https://github.com/gemaraproj/gemara/pull/743) proposes failing the check when an exception goes unused. It is open for review. |
+| [Website #97 · Risk Catalog Guide overstates threat alias validation](https://github.com/gemaraproj/website/issues/97) | I reproduced the discrepancy with an undeclared threat alias and reported it to the website maintainers. |
+| [gemara-mcp #164 · Migration downgraded the declared schema version](https://github.com/gemaraproj/gemara-mcp/issues/164) | I reported that migration changed the declared version from `1.6.0` to `v1.5.0` in both example catalogs. |
 
 [tutorial]: https://github.com/gemaraproj/website/blob/fec86863629686712e466258fff3668480645eda/tutorials/first-control-catalog/index.md
 [guide]: https://github.com/gemaraproj/website/blob/fec86863629686712e466258fff3668480645eda/how-to/control-catalog/index.md
